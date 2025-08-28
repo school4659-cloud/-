@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<script>
+  // ① 여기 폼 3개를 /viewform 링크로 넣으세요
+  const forms = [
+    "https://docs.google.com/forms/d/e/1FAIpQLSeMWt3TVnmnvxtTJYHRvQvRBMkdYZlPH8x_NJGXlxL3XrWG2Q/viewform",
+  "https://docs.google.com/forms/d/e/1FAIpQLSczbR-64U4NwXeMwjvQ4Gt2dUh8V8HVI_SzUNhc5X2zbyPcNg/viewform",
+  "https://docs.google.com/forms/d/e/1FAIpQLSfCTN-XaPD2_Z95W0WUZIBiahv1HR1in7HKvW3ncLo1G7_p1w/viewform"
+  ];
+
+  // (옵션) 같은 사람에게 항상 같은 폼을 보여주고 싶으면 ?uid=값 사용
+  const params = new URLSearchParams(location.search);
+  const uid = params.get("uid");
+
+  let idx;
+  if (uid) {
+    // 간단 해시 → 고정 배정
+    let h = 0; for (const ch of uid) h = (h * 31 + ch.charCodeAt(0)) | 0;
+    idx = Math.abs(h) % forms.length;
+  } else {
+    // 완전 랜덤
+    idx = Math.floor(Math.random() * forms.length);
+  }
+
+  location.replace(forms[idx]);
+</script>
+<body>Redirecting…</body>
+</html>
